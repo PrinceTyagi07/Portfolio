@@ -31,7 +31,7 @@ export default function Homeintro() {
       <div className="rise mx-auto w-64 md:w-full md:max-w-sm">
         <div className="relative">
           <div className="absolute -inset-3 translate-x-3 translate-y-3 rounded-[2rem] bg-teal-100" />
-          <img src="/images/profile6.png" alt="Prince Tyagi" className="relative aspect-square w-full rounded-[2rem] border border-slate-200 bg-white object-cover object-top" />
+          <img src="/images/profile6.jpeg" alt="Prince Tyagi" className="relative aspect-square w-full rounded-[2rem] border border-slate-200 bg-white object-cover object-top" />
         </div>
       </div>
     </section>
