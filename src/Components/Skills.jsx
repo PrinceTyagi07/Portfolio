@@ -1,79 +1,32 @@
-import React from 'react'
-import './skills.css'
-import { Col, Row } from 'react-bootstrap'
+import Section from './Section';
 
-function Skills() {
+const groups = [
+  ['Languages', 'JavaScript, TypeScript, Python, SQL, HTML5, CSS3'],
+  ['Frontend', 'React.js, Next.js, Tailwind CSS, GSAP, Context API, Responsive UI'],
+  ['Backend', 'Node.js, Express.js, FastAPI, REST API design, JWT authentication, RBAC'],
+  ['Databases', 'MongoDB, MySQL, PostgreSQL'],
+  ['Cloud and AWS', 'EC2, S3, RDS, IAM, VPC, Security Groups'],
+  ['DevOps and IaC', 'Docker, Docker Compose, Terraform, GitHub Actions, CI/CD'],
+  ['Monitoring and servers', 'Grafana, Nginx reverse proxy, Linux administration, Uptime monitoring, Container metrics'],
+  ['Core CS', 'Data Structures and Algorithms, OOP, Operating Systems, Networking, SDLC, Agile'],
+  ['Tools', 'Git, GitHub, Postman, Cloudinary, Razorpay, jsPDF'],
+];
+
+export default function Skills() {
   return (
-    <section className='skills-section' id='skills'>
-      <div className='my-2 section-title'>
-        <h2 className='text-dark fw-bold'>Skills</h2>
-        <p style={{fontStyle:'italic',fontWeight:'bold'}}>My Technical level</p>
+    <Section id="skills" title="Skills" sub="From the React component to the server it is deployed on.">
+      <div className="divide-y divide-slate-200 border-y border-slate-200">
+        {groups.map(([label, items]) => (
+          <div key={label} className="grid gap-3 py-5 md:grid-cols-[220px_1fr]">
+            <h3 className="text-lg font-bold">{label}</h3>
+            <ul className="flex flex-wrap gap-2">
+              {items.split(', ').map((s) => (
+                <li key={s} className="rounded-md border border-slate-200 bg-white px-3 py-1 text-sm text-slate-700">{s}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
-      <div className="container">
-        <Row className='d-flex justify-content-center'>
-            
-                <Col lg={5} md={6} sm={12} className='skill-items shadow p-3 m-2' data-aos="flip-right" data-aos-easing="linear" data-aos-duration="900">
-                  <h4 className='fw-bold text-dark'>Frontend Developer</h4>
-                  <div>
-                      <Row className='my-1'>
-                          <Col>
-                              <p className='fw-bold'><span><i class="uil uil-check-circle me-2 text-success"></i></span>HTML5</p>
-                              <p className='ms-4'>Advanced</p>
-                          </Col>
-                          <Col>
-                              <p className='fw-bold'><span><i class="uil uil-check-circle me-2 text-success"></i></span>TailwindCSS</p>
-                              <p className='ms-4'>Advanced</p>
-                          </Col>
-                      </Row>
-                      <Row className='my-1'>
-                          <Col>
-                              <p className='fw-bold'><span><i class="uil uil-check-circle me-2 text-success"></i></span>CSS3</p>
-                              <p className='ms-4'>Advanced</p>
-                          </Col>
-                          <Col>
-                              <p className='fw-bold'><span><i class="uil uil-check-circle me-2 text-success"></i></span>JavaScript</p>
-                              <p className='ms-4'>Intermediate</p>
-                          </Col>
-                      </Row>
-                      <Row className='my-1'>
-                          <Col>
-                              <p className='fw-bold'><span><i class="uil uil-check-circle me-2 text-success"></i></span>React JS</p>
-                              <p className='ms-4'>Intermediate</p>
-                          </Col>
-                          
-                      </Row>
-                      
-                  </div>
-                </Col>
-
-                <Col lg={5} md={6} sm={12} className='skill-items shadow p-3 m-2' data-aos="flip-left" data-aos-easing="linear" data-aos-duration="900">
-                  <h4 className='fw-bold text-dark'>Backend Developer</h4>
-                  <div>
-                      <Row className='my-1'>
-                          <Col>
-                              <p className='fw-bold'><span><i class="uil uil-check-circle me-2 text-success"></i></span>Node JS</p>
-                              <p className='ms-4'>Intermediate</p>
-                          </Col>
-                          <Col>
-                              <p className='fw-bold'><span><i class="uil uil-check-circle me-2 text-success"></i></span>Mongo DB</p>
-                              <p className='ms-4'>Intermediate</p>
-                          </Col>
-                      </Row>
-                      <Row className='my-1'>
-                          <Col>
-                              <p className='fw-bold'><span><i class="uil uil-check-circle me-2 text-success"></i></span>Express JS</p>
-                              <p className='ms-4'>Intermediate</p>
-                          </Col>
-                          
-                      </Row>
-                      
-                  </div>
-                </Col>
-               
-            </Row>
-        </div>
-    </section>
-  )
+    </Section>
+  );
 }
-
-export default Skills

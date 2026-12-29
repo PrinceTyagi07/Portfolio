@@ -1,175 +1,71 @@
-import React, { useEffect, useState } from 'react'
-import './projects.css'
-import { Col, Modal, Row } from 'react-bootstrap'
+import { useState } from 'react';
+import Section from './Section';
 
-function Projects() {
+// Add the real NGO links here. Buttons stay hidden while these are empty.
+const NGO_LIVE = '';
+const NGO_GITHUB = '';
 
-  const [projectActiveCheck,setProjectActiveCheck] = useState(1)
-  const [show, setShow] = useState(false);
-  const [modalData,setModalData] = useState({})
+const featured = [
+  { title: 'Loan Management System', note: 'Built at Triwizer Tech for the finance domain',
+    stack: 'Next.js, TypeScript, Tailwind CSS, Flask REST APIs, AWS, Terraform, Docker',
+    pts: ['Admin, Office and Agent roles, each seeing only its own data', '7-page Business Insights suite, employee CRUD, loan plans with bulk transfers, transaction ledger and change-request approvals', '25+ pages on a custom typed API client with loading and error states'] },
+  { title: 'NGO Website', note: '2025, for a government-authorized NGO',
+    stack: 'React.js, Node.js, Express.js, MongoDB, Razorpay, Tailwind CSS, Netlify',
+    pts: ['Donation and awareness platform with SEO-friendly design', 'Razorpay payments, volunteer registration and a content management system'], live: NGO_LIVE, github: NGO_GITHUB },
+];
 
-  const handleClose = () => setShow(false);
-  const handleShow = () => setShow(true);
-  const [projectList,setProjectList] = useState([
-    {image:'images/jscalculator.png',title:'Calculator Application',overview:"Calculator application developed using JavaScript that can perform basic arithmetic operations like addition, subtraction, multiplication and division",github:"https://github.com/PrinceTyagi07/Webdevelopment/tree/main/web_projects/basic_projects/Calculator_08",livelink:"https://calculator1901.netlify.app/",languages:"HTML, CSS, TailwindCSS, JavaScript"},
+const more = [
+  { t: 'TripFix Travel Booking', i: 'mern.png', c: ['React', 'MERN'], d: 'Search cities, book trips and edit bookings. React, Node, MongoDB.', live: 'https://marvelous-yeot-35f061.netlify.app/home' },
+  { t: 'Zesco Online Store', i: 'reactecommerce.png', c: ['React'], d: 'E-commerce app with cart, wishlist and checkout. React and Redux.', live: 'https://zesco.netlify.app/' },
+  { t: 'Doc Up', i: 'firebasedocupapp.png', c: ['React'], d: 'Create, edit and delete text documents. React and Firebase.', live: 'https://doc-up-app.vercel.app/' },
+  { t: 'Quiz App', i: 'quizappreact.png', c: ['React'], d: '10-question quiz with dark mode, built with Context API.', live: 'https://quiz-app-react-delta-beryl.vercel.app/' },
+  { t: 'Netflix UI', i: 'netflixreact.png', c: ['React'], d: 'Netflix-style interface with a large film collection.', live: 'https://netflix-7a546.netlify.app/' },
+  { t: 'ProBuy Store', i: 'meanproject.png', c: [], d: 'MEAN e-commerce app with PayPal checkout.', live: 'https://probuy-frontend.vercel.app/' },
+  { t: 'Dice Game', i: 'reactgameapp.png', c: ['React'], d: 'Pick a number, roll the dice and score points.', live: 'https://dicegame141.netlify.app/' },
+  { t: 'Weather App', i: 'jsweather.png', c: ['JavaScript'], d: 'Shows humidity, wind and pressure for any city.', live: 'https://weathercheck1478.netlify.app/' },
+  { t: 'Calculator', i: 'jscalculator.png', c: ['JavaScript'], d: 'Basic arithmetic calculator in JavaScript.', live: 'https://calculator1901.netlify.app/', github: 'https://github.com/PrinceTyagi07/Webdevelopment/tree/main/web_projects/basic_projects/Calculator_08' },
+];
 
-    {image:'images/jsweather.png',title:'Weather Prediction Application',overview:"Weather Prediction application developed using JavaScript that displays the country, humidity, wind, pressure of the city provided by the user",github:"https://github.com//weatherjsapp",livelink:"https://weathercheck1478.netlify.app/",languages:"HTML, CSS, TailwindCSS, JavaScript"},
+const Btn = ({ href, children }) => href ? (
+  <a href={href} target="_blank" rel="noreferrer" className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold hover:border-slate-900">{children}</a>
+) : null;
 
-    {image:'images/netflixreact.png',title:'Netflix Application',overview:"Netflix application developed using React that displays the basic User Interface of the netflix with large collection of films",github:"https://github.com//netflix",livelink:"https://netflix-7a546.netlify.app/",languages:"HTML, CSS, TailwindCSS, JavaScript, React"},
-
-    {image:'images/quizappreact.png',title:'Quiz Application',overview:"Quiz application developed using React that contains 10 questions where each question contains four answer options and user can select any one of the option. Results will be displayed after the completion of the last question. The application uses dark and light mode feature. It also uses the Context API in React",github:"https://github.com//quiz-app-react",livelink:"https://quiz-app-react-delta-beryl.vercel.app/",languages:"HTML, CSS, TailwindCSS, JavaScript, React, Context API"},
-
-    {image:'images/reactecommerce.png',title:'Zesco Online Store Application',overview:"Zesco is an Ecommerce application developed using React and Redux where user can view products, add or remove products to and from wishlist and cart, checkout products for purchasing. JSON Server is used as the backend server.",github:"https://github.com//zesco-ecommerce-site-react",livelink:"https://zesco.netlify.app/",languages:"HTML, CSS, TailwindCSS, JavaScript, React, Redux, JSON Server"},
-    
-    {image:'images/firebasedocupapp.png',title:'Document Application (Doc Up)',overview:"DocApp is an web application developed using React and Firebase where user can create, update and remove text documents based on their needs. ReactQuill library is used as the text editor.",github:"https://github.com//doc-up-app",livelink:"https://doc-up-app.vercel.app/",languages:"HTML, CSS, TailwindCSS, JavaScript, React, Firebase"},
-    
-    {image:'images/mern.png',title:'Travel Booking Application (TripFix)',overview:"TripFix is an travel booking MERN stack application developed using React, NodeJS and MongoDB. User can register and login to the web application using their registered credentials. They can serach for different cities and book a place by providing some booking details such as name, number of members, and booking date. User is able to update one's booking details before 2 weeks of the trip.",github:"https://github.com//tripFix-travelwebsite-frontend",livelink:"https://marvelous-yeot-35f061.netlify.app/home",languages:"HTML, CSS, TailwindCSS, Material UI, JavaScript, React, NodeJS, Express, MongoDB"},
-    
-    {image:'images/meanproject.png',title:'ProBuy Ecommerce Application',overview:"ProBuy is an Ecommerce MEAN application developed using Angular, NodeJS, Express and MongoDB where user can register and login using the registered credentials. User can view products, add and remove products to and from cart and wishlist.  User can proceed for the final checkout from the cart where we used PayPal for performing transactions.",github:"https://github.com//proBuy-MEAN-frontend",livelink:"https://probuy-frontend.vercel.app/",languages:"HTML, CSS, TailwindCSS, TypeScript, Angular, NodeJS, Express and MongoDB"},
-    
-    {image:'images/reactgameapp.png',title:'DiceGame Application',overview:"DiceGame is an web application game developed using React where user has to select a number and throw the dice. If both the numbers in the dice and the number selected becomes the same then user would be able to score points else user would lose existing points. Its a game where one can win only based on luck....",github:"https://github.com//Dicegame-app",livelink:"https://dicegame141.netlify.app/",languages:"HTML, CSS, TailwindCSS, JavaScript, React"}
-  ])
-
-  const [projectAllList,setProjectAllList] = useState([
-    {image:'images/jscalculator.png',title:'Calculator Application',overview:"Calculator application developed using JavaScript that can perform basic arithmetic operations like addition, subtraction, multiplication and division",github:"https://github.com//calculator",livelink:"https://calculator141.netlify.app/",languages:"HTML, CSS, TailwindCSS, JavaScript"},
-    {image:'images/jsweather.png',title:'Weather Prediction Application',overview:"Weather Prediction application developed using JavaScript that displays the country, humidity, wind, pressure of the city provided by the user",github:"https://github.com//weatherjsapp",livelink:"https://weathercheck1478.netlify.app/",languages:"HTML, CSS, TailwindCSS, JavaScript"},
-    {image:'images/netflixreact.png',title:'Netflix Application',overview:"Netflix application developed using React that displays the basic User Interface of the netflix with large collection of films",github:"https://github.com//netflix",livelink:"https://netflix-7a546.netlify.app/",languages:"HTML, CSS, TailwindCSS, JavaScript, React"},
-    {image:'images/quizappreact.png',title:'Quiz Application',overview:"Quiz application developed using React that contains 10 questions where each question contains four answer options and user can select any one of the option. Results will be displayed after the completion of the last question. The application uses dark and light mode feature. It also uses the Context API in React",github:"https://github.com//quiz-app-react",livelink:"https://quiz-app-react-delta-beryl.vercel.app/",languages:"HTML, CSS, TailwindCSS, JavaScript, React, Context API"},
-    {image:'images/reactecommerce.png',title:'Zesco Online Store Application',overview:"Zesco is an Ecommerce application developed using React and Redux where user can view products, add or remove products to and from wishlist and cart, checkout products for purchasing. JSON Server is used as the backend server.",github:"https://github.com//zesco-ecommerce-site-react",livelink:"https://zesco.netlify.app/",languages:"HTML, CSS, TailwindCSS, JavaScript, React, Redux, JSON Server"},
-    {image:'images/firebasedocupapp.png',title:'Document Application (Doc Up)',overview:"DocApp is an web application developed using React and Firebase where user can create, update and remove text documents based on their needs. ReactQuill library is used as the text editor.",github:"https://github.com//doc-up-app",livelink:"https://doc-up-app.vercel.app/",languages:"HTML, CSS, TailwindCSS, JavaScript, React, Firebase"},
-    {image:'images/mern.png',title:'Travel Booking Application (TripFix)',overview:"TripFix is an travel booking MERN stack application developed using React, NodeJS and MongoDB. User can register and login to the web application using their registered credentials. They can serach for different cities and book a place by providing some booking details such as name, number of members, and booking date. User is able to update one's booking details before 2 weeks of the trip.",github:"https://github.com//tripFix-travelwebsite-frontend",livelink:"https://marvelous-yeot-35f061.netlify.app/home",languages:"HTML, CSS, TailwindCSS, Material UI, JavaScript, React, NodeJS, Express, MongoDB"},
-    {image:'images/meanproject.png',title:'ProBuy Ecommerce Application',overview:"ProBuy is an Ecommerce MEAN application developed using Angular, NodeJS, Express and MongoDB where user can register and login using the registered credentials. User can view products, add and remove products to and from cart and wishlist.  User can proceed for the final checkout from the cart where we used PayPal for performing transactions.",github:"https://github.com//proBuy-MEAN-frontend",livelink:"https://probuy-frontend.vercel.app/",languages:"HTML, CSS, TailwindCSS, TypeScript, Angular, NodeJS, Express and MongoDB"},
-    {image:'images/reactgameapp.png',title:'DiceGame Application',overview:"DiceGame is an web application game developed using React where user has to select a number and throw the dice. If both the numbers in the dice and the number selected becomes the same then user would be able to score points else user would lose existing points. Its a game where one can win only based on luck....",github:"https://github.com//Dicegame-app",livelink:"https://dicegame141.netlify.app/",languages:"HTML, CSS, TailwindCSS, JavaScript, React"}
-  ])
-
-  const [jsProjectList,setjsProjectList] = useState([
-    {image:'images/jscalculator.png',title:'Calculator Application',overview:"Calculator application developed using JavaScript that can perform basic arithmetic operations like addition, subtraction, multiplication and division",github:"https://github.com//calculator",livelink:"https://calculator141.netlify.app/",languages:"HTML, CSS, TailwindCSS, JavaScript"},
-    {image:'images/jsweather.png',title:'Weather Prediction Application',overview:"Weather Prediction application developed using JavaScript that displays the country, humidity, wind, pressure of the city provided by the user",github:"https://github.com//weatherjsapp",livelink:"https://weathercheck1478.netlify.app/",languages:"HTML, CSS, TailwindCSS, JavaScript"},
-  ])
-
-  const [reactProjectList,setReactProjectList] = useState([
-    {image:'images/netflixreact.png',title:'Netflix Application',overview:"Netflix application developed using React that displays the basic User Interface of the netflix with large collection of films",github:"https://github.com//netflix",livelink:"https://netflix-7a546.netlify.app/",languages:"HTML, CSS, TailwindCSS, JavaScript, React"},
-    {image:'images/reactecommerce.png',title:'Zesco Online Store Application',overview:"Zesco is an Ecommerce application developed using React and Redux where user can view products, add or remove products to and from wishlist and cart, checkout products for purchasing. JSON Server is used as the backend server.",github:"https://github.com//zesco-ecommerce-site-react",livelink:"https://zesco.netlify.app/",languages:"HTML, CSS, TailwindCSS, JavaScript, React, Redux, JSON Server"},
-    {image:'images/firebasedocupapp.png',title:'Document Application (Doc Up)',overview:"DocApp is an web application developed using React and Firebase where user can create, update and remove text documents based on their needs. ReactQuill library is used as the text editor.",github:"https://github.com//doc-up-app",livelink:"https://doc-up-app.vercel.app/",languages:"HTML, CSS, TailwindCSS, JavaScript, React, Firebase"},
-    {image:'images/reactgameapp.png',title:'DiceGame Application',overview:"DiceGame is an web application game developed using React where user has to select a number and throw the dice. If both the numbers in the dice and the number selected becomes the same then user would be able to score points else user would lose existing points. Its a game where one can win only based on luck....",github:"https://github.com//Dicegame-app",livelink:"https://dicegame141.netlify.app/",languages:"HTML, CSS, TailwindCSS, JavaScript, React"}
-  ])
-
-//   const [angularProjectList,setAngularProjectList] = useState([
-//     {image:'images/meanproject.png',title:'ProBuy Ecommerce Application',overview:"ProBuy is an Ecommerce MEAN application developed using Angular, NodeJS, Express and MongoDB where user can register and login using the registered credentials. User can view products, add and remove products to and from cart and wishlist.  User can proceed for the final checkout from the cart where we used PayPal for performing transactions.",github:"https://github.com//proBuy-MEAN-frontend",livelink:"https://probuy-frontend.vercel.app/",languages:"HTML, CSS, TailwindCSS, TypeScript, Angular, NodeJS, Express and MongoDB"},
-// ])
-
-  // const [meanProjectList,setMeanProjectList] = useState([
-  //   {image:'images/meanproject.png',title:'ProBuy Ecommerce Application',overview:"ProBuy is an Ecommerce MEAN application developed using Angular, NodeJS, Express and MongoDB where user can register and login using the registered credentials. User can view products, add and remove products to and from cart and wishlist.  User can proceed for the final checkout from the cart where we used PayPal for performing transactions.",github:"https://github.com//proBuy-MEAN-frontend",livelink:"https://probuy-frontend.vercel.app/",languages:"HTML, CSS, TailwindCSS, TypeScript, Angular, NodeJS, Express and MongoDB"},
-  // ])
-
-  const [mernProjectList,setMernProjectList] = useState([
-    {image:'images/mern.png',title:'Travel Booking Application (TripFix)',overview:"TripFix is an travel booking MERN stack application developed using React, NodeJS and MongoDB. User can register and login to the web application using their registered credentials. They can serach for different cities and book a place by providing some booking details such as name, number of members, and booking date. User is able to update one's booking details before 2 weeks of the trip.",github:"https://github.com//tripFix-travelwebsite-frontend",livelink:"https://marvelous-yeot-35f061.netlify.app/home",languages:"HTML, CSS, TailwindCSS, Material UI, JavaScript, React, NodeJS, Express, MongoDB"},
-  ])
-  console.log(projectList);
-
-  const openPopup = (project)=>{
-    console.log(project);
-    setModalData(project)
-    handleShow()
-
-  }
-
-  const projectListSet = (projectTech)=>{
-    setProjectActiveCheck(false)
-    if(projectTech == "projectAllList"){
-      setProjectList(projectAllList)
-      setProjectActiveCheck(1)
-    }
-    else if(projectTech == "jsProjectList"){
-      setProjectList(jsProjectList)
-      setProjectActiveCheck(2)
-    }
-    // else if(projectTech == "angularProjectList"){
-    //   setProjectList(angularProjectList)
-    //   setProjectActiveCheck(3)
-    // }
-    else if(projectTech == "reactProjectList"){
-      setProjectList(reactProjectList)
-      setProjectActiveCheck(4)
-    }
-    else if(projectTech == "mernProjectList"){
-      setProjectList(mernProjectList)
-      setProjectActiveCheck(5)
-    }
-    // else{
-    //   setProjectList(meanProjectList)
-    //   setProjectActiveCheck(6)
-    // }
-
-  }
-
+export default function Projects() {
+  const [f, setF] = useState('All');
+  const list = f === 'All' ? more : more.filter((p) => p.c.includes(f));
   return (
-    <section className='projects-section' id='projects'>
-      <div className='my-2 section-title'>
-        <h2 className='text-dark fw-bold'>Projects</h2>
-        <p style={{fontStyle:'italic',fontWeight:'bold'}}>Browse recent works</p>
-
-        <ul className='d-flex mt-5 list-style flex-wrap'>
-          <li className={projectActiveCheck ==1?"project-content project-active mx-3 my-4":
-    "project-content mx-3 my-4"} onClick={()=>projectListSet("projectAllList")}>All</li>
-          <li className={projectActiveCheck ==2?"project-content project-active mx-3 my-4":
-    "project-content mx-3 my-4"} onClick={()=>projectListSet("jsProjectList")}>JavaScript</li>
-          {/* <li className={projectActiveCheck ==3?"project-content project-active mx-3 my-4":
-    "project-content mx-3 my-4"} onClick={()=>projectListSet("angularProjectList")}>Angular</li> */}
-          <li className={projectActiveCheck ==4?"project-content project-active mx-3 my-4":
-    "project-content mx-3 my-4"} onClick={()=>projectListSet("reactProjectList")}>React</li>
-          <li className={projectActiveCheck ==5?"project-content project-active mx-3 my-4":
-    "project-content mx-3 my-4"}  onClick={()=>projectListSet("mernProjectList")}>MERN Stack</li>
-          {/* <li className={projectActiveCheck ==6?"project-content project-active mx-3 my-4":
-    "project-content mx-3 my-4"}  onClick={()=>projectListSet("meanProjectList")}>MEAN Stack</li> */}
-        </ul>
+    <Section id="projects" title="Projects" sub="Two projects from my resume, followed by smaller builds.">
+      <div className="grid gap-6 md:grid-cols-2">
+        {featured.map((p) => (
+          <article key={p.title} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6">
+            <h3 className="text-2xl font-bold">{p.title}</h3>
+            <p className="text-sm text-teal-700">{p.note}</p>
+            <ul className="mt-4 list-disc space-y-2 pl-5 text-slate-600">{p.pts.map((x) => <li key={x}>{x}</li>)}</ul>
+            <p className="mt-4 text-sm text-slate-500">{p.stack}</p>
+            {(p.live || p.github) && <div className="mt-5 flex gap-3"><Btn href={p.live}>Live site</Btn><Btn href={p.github}>GitHub</Btn></div>}
+          </article>
+        ))}
       </div>
-      
-        
-      
-      <div className="container">
 
-      <Row className='justify-content-center'>
-        {projectList.length>0? projectList.map(project=>(
-          <Col lg={4} md={6} sm={12} className='my-3' data-aos="zoom-in" data-aos-easing="linear" data-aos-duration="500">
-            <div className='shadow project-col'>
-              <img className='projectImage img-fuild shadow' src={project.image} alt="js age calculator" />
-              <div className='px-4'>
-                <h3 className='my-3 project-name'>{project.title}</h3>
-                <button onClick={()=>openPopup(project)} className='btn btn-dark shadow d-flex align-items-center viewbtn'>View More <i class="uil uil-arrow-right ms-2 fa-2x"></i></button>
-              </div>
-            </div>
-            
-          </Col>
-          )):<Col>No projects</Col>
-}
-      </Row>
-
-      <Modal size='lg' show={show} onHide={handleClose}>
-        <Modal.Header closeButton>
-          <Modal.Title className='text-info fw-bolder fs-5'>{modalData.title}</Modal.Title>
-        </Modal.Header>
-        <Modal.Body>
-            <Row>
-                <Col md={6} sm={12} lg={6}>
-                    <img src={modalData.image} alt="project image" className='img-fluid' style={{height:'235px'}}/>
-                </Col>
-                <Col md={6} sm={12} lg={6}>
-                  <p className='fw-bolder text-info fs-5'>Project Overview : <span className='font-italic text-dark' style={{fontSize:'12px'}}>{modalData.overview}</span>
-                  </p>
-                  <p className='fw-bolder text-info fs-5'>Languages used : <span className='fw-bolder text-dark' style={{fontSize:'12px'}}>{modalData.languages}</span></p>
-                </Col>
-            </Row>
-            <div className="mt-3">
-                <a href={modalData.github} target='_blank' className='me-3 btn text-dark'><i class="fa-brands fa-github fa-2x"></i></a>
-                <a href={modalData.livelink} target='_blank' className='me-5 btn text-dark'><i class="fa-solid fa-link fa-2x"></i></a>
-            </div>
-        </Modal.Body>
-      </Modal>
-      
+      <h3 className="mb-4 mt-16 text-2xl font-bold">More builds</h3>
+      <div className="mb-6 flex flex-wrap gap-2">
+        {['All', 'JavaScript', 'React', 'MERN'].map((k) => (
+          <button key={k} aria-pressed={f === k} onClick={() => setF(k)}
+            className={`rounded-full px-4 py-1.5 text-sm font-semibold ${f === k ? 'bg-slate-900 text-white' : 'border border-slate-300 text-slate-700 hover:border-slate-900'}`}>{k}</button>
+        ))}
       </div>
-    </section>
-  )
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {list.map((p) => (
+          <article key={p.t} className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+            <img src={`/images/${p.i}`} alt={p.t} loading="lazy" className="h-44 w-full border-b border-slate-200 object-cover" />
+            <div className="p-4">
+              <h4 className="font-display font-bold">{p.t}</h4>
+              <p className="mt-1 text-sm text-slate-600">{p.d}</p>
+              <div className="mt-4 flex gap-2"><Btn href={p.live}>Live demo</Btn><Btn href={p.github}>Code</Btn></div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </Section>
+  );
 }
-
-export default Projects

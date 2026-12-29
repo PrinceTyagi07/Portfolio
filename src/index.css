@@ -1,10 +1,17 @@
+@import url('https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-*{
-    margin: 0px;
-    padding: 0px;
-    box-sizing: border-box;
-    font-family: 'Bitter', serif;
-    /* background-image: url('https://cdn.quotesgram.com/img/58/36/2029536437-plain-white-background.jpeg'); */
+
+html { scroll-behavior: smooth; }
+body { font-family: 'Instrument Sans', system-ui, sans-serif; background: #f8fafc; color: #0f172a; }
+h1, h2, h3, .font-display { font-family: 'Bitter', Georgia, serif; }
+section[id] { scroll-margin-top: 4.5rem; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid #0f766e; outline-offset: 2px; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise .7s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rise { animation: none; }
 }
